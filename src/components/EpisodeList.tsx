@@ -40,7 +40,9 @@ export default function EpisodeList({ provider, episodeUrl, filmTitle }: Episode
       .finally(() => setLoading(false));
   }, [provider, episodeUrl]);
 
-  const seasons = [...new Set(episodes.map((e) => e.season).filter(Boolean))] as number[];
+  const seasons = Array.from(
+  new Set(episodes.map((e) => e.season).filter(Boolean))
+) as number[];
   const filtered = season ? episodes.filter((e) => e.season === season) : episodes;
 
   if (loading) {
