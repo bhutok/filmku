@@ -31,14 +31,18 @@ export default function EpisodeList({ provider, episodeUrl, filmTitle }: Episode
         const list = Array.isArray(data) ? data : [];
         setEpisodes(list);
         // detect seasons
-        const seasons = [...new Set(list.map((e: Episode) => e.season).filter(Boolean))];
+        const seasons = Array.from(
+  new Set(list.map((e: Episode) => e.season).filter(Boolean))
+);
         if (seasons.length > 0) setSeason(seasons[0] as number);
       })
       .catch(() => setEpisodes([]))
       .finally(() => setLoading(false));
   }, [provider, episodeUrl]);
 
-  const seasons = [...new Set(episodes.map((e) => e.season).filter(Boolean))] as number[];
+  const seasons = Array.from(
+  new Set(episodes.map((e) => e.season).filter(Boolean))
+) as number[];
   const filtered = season ? episodes.filter((e) => e.season === season) : episodes;
 
   if (loading) {
